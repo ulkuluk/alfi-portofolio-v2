@@ -2,9 +2,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { site } from './src/config/site';
 
-// Keep in sync with `site.url` in src/config/site.ts.
-const SITE_URL = process.env.SITE_URL || 'https://example.com';
+// Defaults to `site.url` in src/config/site.ts; SITE_URL env can still override it per environment.
+const SITE_URL = process.env.SITE_URL || site.url;
 
 export default defineConfig({
   site: SITE_URL,
